@@ -12,7 +12,7 @@ const appointmentRoutes = require("./routes/appointmentRoutes");
 const { setIO } = require("./socket");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 const server = http.createServer(app);
 const io = new Server(server, {
 	cors: {
@@ -50,7 +50,7 @@ const connectDB = async () => {
 const startServer = async () => {
 	await connectDB();
 
-	server.listen(PORT, () => {
+	server.listen(PORT, "0.0.0.0", () => {
 		console.log(`Server running on port ${PORT}`);
 	});
 };
